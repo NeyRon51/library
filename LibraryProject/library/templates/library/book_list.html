@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Бібліотека</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f4f4; }
+        .book { background: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Список книг</h1>
+    <a href="{% url 'history_list' %}">Моя історія переглядів</a>
+    <hr>
+    {% for book in books %}
+        <div class="book">
+            <h2>{{ book.title }}</h2>
+            <p>Жанр: {{ book.genre.name }}</p>
+            <a href="{% url 'book_detail' book.pk %}">Читати анотацію</a>
+        </div>
+    {% endfor %}
+</body>
+</html>

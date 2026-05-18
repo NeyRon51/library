@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Історія переглядів</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+        .container { max-width: 800px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .item { padding: 10px; border-bottom: 1px solid #eee; }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ваша історія переглядів</h1>
+        <a href="{% url 'book_list' %}">← Назад до списку книг</a>
+        <hr>
+        {% for item in history %}
+            <div class="item">
+                <p>Ви переглянули: <strong>{{ item.book.title }}</strong></p>
+                <small>Дата: {{ item.viewed_at }}</small>
+            </div>
+        {% empty %}
+            <p>Ви ще не відкривали жодної книги.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
